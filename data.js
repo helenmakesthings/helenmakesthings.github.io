@@ -156,7 +156,7 @@ const WORKS = [
    Delete a paragraph or FAQ entry to remove it from the page.
    ------------------------------------------------------------ */
 const ABOUT = {
-  photo: "",          // <- e.g. "images/me.jpg" (a portrait or studio shot). Blank shows a "no signal" screen.
+  photo: "images/helen-about.jpg",          // <- e.g. "images/me.jpg" (a portrait or studio shot). Blank shows a "no signal" screen.
   photoCaption: "Live from the studio",
   bio: [
     "Hi, I'm Helen.\nAll things made by me, a ho of all hobbies.",
