@@ -184,6 +184,31 @@ const ABOUT = {
 };
 
 /* ------------------------------------------------------------
+   HOW-TO TAPES — the video shelf on the Workshops & How-Tos page.
+   Each tape sits on the shelf named in "shelf" (shelves appear in the order first used).
+   title:  the name on the tape
+   craft:  short line under the title
+   length: running time, e.g. "0:58" (blank hides it)
+   video:  the clip in the videos folder, e.g. "videos/collage.mp4".
+           Blank = the tape plays a "coming soon" screen.
+   cover:  picture on the tape box (any image from the images folder)
+   color:  "yellow" | "pink" | "teal" | "orange" | "purple" | "blue"
+   look:   box design (optional): "rainbow" | "spectrum" | "gold" | "chrome" | "neon" |
+           "prism" | "navy" | "sphere" | "pixel" | "band"
+           Leave it out and each tape gets the next design in turn.
+   sticker: optional round sticker on the box, e.g. "Staff Pick" or "New!"
+   ------------------------------------------------------------ */
+const TAPES = [
+  { shelf: "Paper & Paint", title: "Torn-Paper Collage", craft: "Collage on wood blocks", length: "", video: "", cover: "images/manatee-cut.webp", color: "teal" },
+  { shelf: "Paper & Paint", title: "Little Acrylics", craft: "Painting on canvas panels", length: "", video: "", cover: "images/meadow-cut.webp", color: "purple" },
+  { shelf: "Paper & Paint", title: "Ink & Watercolor Pups", craft: "Sketchbook illustration", length: "", video: "", cover: "images/blue-pups-cut.webp", color: "blue" },
+  { shelf: "Fiber & Thread", title: "Long-and-Short Stitch", craft: "Hand embroidery", length: "", video: "", cover: "images/wildflower-crescent-cut.webp", color: "pink" },
+  { shelf: "Fiber & Thread", title: "Rainbow Wall Hanging", craft: "Yarn wrapping & fringe", length: "", video: "", cover: "images/rainbow-hanging-cut.webp", color: "orange" },
+  { shelf: "Clay", title: "On the Wheel", craft: "Throwing a mug", length: "", video: "", cover: "images/storm-mug-1.jpg", color: "yellow" },
+  { shelf: "Clay", title: "Handbuilt Dishes", craft: "Slab-built trinket dishes", length: "", video: "", cover: "images/diamond-dishes-cut.webp", color: "teal" },
+];
+
+/* ------------------------------------------------------------
    WORKSHOPS — while this list is empty, the page says "Coming Soon".
    To list a workshop, add one between the [ ] like this example:
    {

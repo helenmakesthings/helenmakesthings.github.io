@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Craft Workshops in Austin, TX (Coming Soon) | Helen Makes Things</title>
-<meta name="description" content="Hands-on craft workshops with Helen Makes Things in Austin, TX are coming soon. Follow on Instagram to hear first.">
+<title>Workshops &amp; How-Tos | Helen Makes Things, Austin, TX</title>
+<meta name="description" content="Watch how-to videos of collage, embroidery, painting and pottery from Helen Makes Things, and find hands-on craft workshops in Austin, TX (coming soon).">
 <link rel="canonical" href="https://helenmakesthings.com/workshops.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:site_name" content="Helen Makes Things">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Craft Workshops in Austin, TX (Coming Soon) | Helen Makes Things">
-<meta property="og:description" content="Hands-on craft workshops with Helen Makes Things in Austin, TX are coming soon. Follow on Instagram to hear first.">
+<meta property="og:title" content="Workshops &amp; How-Tos | Helen Makes Things, Austin, TX">
+<meta property="og:description" content="Watch how-to videos of collage, embroidery, painting and pottery from Helen Makes Things, and find hands-on craft workshops in Austin, TX (coming soon).">
 <meta property="og:url" content="https://helenmakesthings.com/workshops.html">
 <meta property="og:image" content="https://helenmakesthings.com/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,9 +23,50 @@
 <div id="site-header"></div>
 <main>
 <div class="page-title"><div class="wrap">
-  <h1>Workshops</h1>
+  <h1>Workshops &amp; How-Tos</h1>
+  <p>Pick a tape off the shelf and watch how it's made.</p>
 </div></div>
-<section class="block"><div class="wrap"><div class="grid" id="workshops" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))"></div></div></section>
+<section class="block" aria-labelledby="tapes-h"><div class="wrap">
+  <h2 id="tapes-h" class="sr-only">How-to videos</h2>
+  <div class="console" id="console">
+    <div class="tv-set">
+      <div class="tv-screen" id="tv-screen">
+        <img class="tv-blur" id="tv-blur" alt="">
+        <video id="tv-video" playsinline preload="none"></video>
+        <div class="tv-static" id="tv-static" aria-hidden="true"></div>
+        <div class="tv-idle" id="tv-idle"><b>INSERT TAPE</b><span>Pick a tape from the shelf below</span></div>
+        <div class="tv-soon" id="tv-soon" hidden><b>TAPE COMING SOON</b><span id="tv-soon-title"></span></div>
+        <div class="tv-end" id="tv-end" hidden><b>THE END</b><span>Be kind, rewind</span></div>
+        <div class="tv-osd" id="tv-osd" aria-hidden="true"></div>
+      </div>
+      <div class="tv-side" aria-hidden="true"><i></i><i></i><span class="grille"></span></div>
+    </div>
+    <div class="vcr">
+      <div class="vcr-slot" id="vcr-slot" aria-hidden="true"><span class="flap"></span></div>
+      <div class="vcr-display"><span id="vcr-display" aria-live="polite">NO TAPE</span><span id="vcr-time" aria-hidden="true">-:--</span></div>
+      <div class="vcr-btns">
+        <button type="button" id="vcr-play" disabled aria-label="Play or pause">&#9654;&#10074;&#10074;</button>
+        <button type="button" id="vcr-sound" disabled aria-label="Sound on or off">&#128266;</button>
+        <button type="button" id="vcr-full" disabled aria-label="Full screen">&#9974;</button>
+        <button type="button" id="vcr-eject" disabled aria-label="Eject tape">&#9167;</button>
+      </div>
+    </div>
+  </div>
+  <div class="store">
+    <div class="bookcase">
+      <div class="case-header">
+        <span class="plaque">HMT<br>Video</span>
+        <span class="header-text"><b>How-To Hits</b><small>Rentals are free, forever</small></span>
+      </div>
+      <div id="shelves"></div>
+      <p class="rewind-sign">Be kind, rewind.</p>
+    </div>
+  </div>
+</div></section>
+<section class="block" aria-labelledby="ws-h"><div class="wrap">
+  <div class="block-head"><h2 id="ws-h">Workshops</h2></div>
+  <div class="grid" id="workshops" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))"></div>
+</div></section>
 </main>
 <div id="site-footer"></div>
 <script src="data.js"></script>

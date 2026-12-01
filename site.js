@@ -18,7 +18,7 @@
 
   /* ---------- header, ticker, footer ---------- */
   const links = [["shop.html", "Shop", "shop"], ["commissions.html", "Commissions", "commissions"]];
-  if (SITE.showWorkshops) links.push(["workshops.html", "Workshops", "workshops"]);
+  if (SITE.showWorkshops) links.push(["workshops.html", "Workshops & How-Tos", "workshops"]);
   links.push(["about.html", "About", "about"]);
 
   const tick = SITE.ticker.map((t) => `<span>${esc(t)}</span><span>★</span>`).join("");
@@ -380,6 +380,178 @@
     ].filter(([, t]) => t).map(([h, t]) => `<li><div><h3>${h}</h3><p>${fill(t)}</p></div></li>`).join("");
     document.getElementById("about-faq").innerHTML = ABOUT.faq
       .map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${fill(a)}</p></details>`).join("");
+  }
+
+  /* ---------- how-to tapes (TV + VCR + shelves) ---------- */
+  if (page === "workshops" && typeof TAPES !== "undefined" && document.getElementById("shelves")) {
+    const $ = (id) => document.getElementById(id);
+    const video = $("tv-video"), screen = $("tv-screen"), stat = $("tv-static"), osd = $("tv-osd");
+    const idle = $("tv-idle"), soon = $("tv-soon"), end = $("tv-end"), blur = $("tv-blur");
+    const display = $("vcr-display"), slot = $("vcr-slot");
+    const bPlay = $("vcr-play"), bSound = $("vcr-sound"), bFull = $("vcr-full"), bEject = $("vcr-eject");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    let current = null, busy = false, osdTimer;
+
+    // tapes face-out on a bookcase, in the order listed (grouped by shelf)
+    const order = TAPES.map((t, i) => [t, i]);
+    const groups = [...new Set(TAPES.map((t) => t.shelf || ""))];
+    order.sort((a, b) => groups.indexOf(a[0].shelf || "") - groups.indexOf(b[0].shelf || "") || a[1] - b[1]);
+    const LOOKS = ["rainbow", "spectrum", "gold", "chrome", "neon", "prism", "navy", "sphere", "pixel", "band"];
+    $("shelves").innerHTML = `<div class="shelf-grid">${order.map(([t, i], n) => {
+      const look = LOOKS.includes(t.look) ? t.look : LOOKS[n % LOOKS.length];
+      const foot = t.video ? (t.length ? esc(t.length) : "HOW-TO") : "SOON";
+      return `
+        <button type="button" class="tape look-${look} c-${esc(t.color || "yellow")}" data-i="${i}" title="${esc(t.title)}${t.craft ? " · " + esc(t.craft) : ""}${t.length ? " · " + esc(t.length) : ""}" aria-label="Play tape: ${esc(t.title)}${t.craft ? ", " + esc(t.craft) : ""}${t.video ? "" : " (coming soon)"}">
+          <span class="vhs">
+            <span class="vhs-spine"><span>${esc(t.title)}</span></span>
+            <span class="vhs-top"></span>
+            <span class="vhs-face">
+              <span class="f-bg"></span><span class="f-deco"></span>
+              ${t.cover ? `<img src="${esc(t.cover)}" alt="" loading="lazy">` : ""}
+              <span class="f-logo">HMT</span>
+              <span class="f-title">${esc(t.title)}</span>
+              <span class="f-sub">${esc(t.craft || "")}</span>
+              <span class="f-vhs">VHS</span>
+              <span class="f-foot">${foot}</span>
+              <span class="f-notch"></span>
+              ${t.sticker ? `<span class="f-sticker">${esc(t.sticker)}</span>` : ""}
+              ${t.video ? "" : `<span class="f-soon">Coming soon</span>`}
+            </span>
+          </span>
+        </button>`;
+    }).join("")}</div>`;
+    // pad the last shelf with empty space so every shelf runs the full width
+    const grid = document.querySelector(".shelf-grid");
+    const padShelves = () => {
+      grid.querySelectorAll(".slot").forEach((x) => x.remove());
+      const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+      const n = (cols - (order.length % cols)) % cols;
+      for (let j = 0; j < n; j++) grid.insertAdjacentHTML("beforeend", '<span class="slot" aria-hidden="true"></span>');
+    };
+    padShelves();
+    let padT; addEventListener("resize", () => { clearTimeout(padT); padT = setTimeout(padShelves, 150); });
+    const tapeBtns = [...document.querySelectorAll(".tape")];
+
+    const showOsd = (txt, ms = 1800) => {
+      osd.textContent = txt; osd.classList.add("on");
+      clearTimeout(osdTimer); if (ms) osdTimer = setTimeout(() => osd.classList.remove("on"), ms);
+    };
+    const fuzz = async (ms) => { stat.classList.add("on"); await wait(calm ? 0 : ms); stat.classList.remove("on"); };
+    const setButtons = (on) => [bPlay, bFull, bEject, bSound].forEach((b) => (b.disabled = !on));
+    const mark = () => tapeBtns.forEach((b) => b.setAttribute("aria-pressed", String(current !== null && +b.dataset.i === current)));
+    const inView = (el) => { const r = el.getBoundingClientRect(); return r.top >= 60 && r.bottom <= innerHeight; };
+
+    // the bare cassette slides out of its sleeve, turns, flies to the VCR and slides into the slot
+    const cassetteHTML = (t) => `
+      <div class="cs-body">
+        <div class="cs-lip"><span>THIS SIDE INTO RECORDER &#9650; DO NOT TOUCH TAPE</span></div>
+        <div class="cs-window"><i class="cs-reel"></i><i class="cs-reel"></i></div>
+        <div class="cs-label"><b>${esc(t.title)}</b><small>SP &#9744; LP &#9744; EP &#9744;</small></div>
+        <div class="cs-grip"></div>
+      </div>`;
+    async function fly(fromEl) {
+      if (calm) return;
+      const t = TAPES[+fromEl.closest(".tape").dataset.i];
+      const a = fromEl.getBoundingClientRect();
+      const L = Math.max(140, Math.min(a.height * 0.98, 300)), H = L * 103 / 187;  // a real cassette is 187 x 103 mm
+      const cas = document.createElement("div");
+      cas.className = "cassette";
+      cas.innerHTML = cassetteHTML(t);
+      Object.assign(cas.style, { width: L + "px", height: H + "px" });
+      document.body.appendChild(cas);
+      // start standing up inside the sleeve, then slide sideways out of its open side
+      // out the right side, or the left side when there's no room on the right (phones)
+      const dir = a.right + H + 12 > innerWidth ? -1 : 1, r0 = 90 * dir;
+      const cy = a.top + a.height / 2, side = dir > 0 ? a.right : a.left;
+      const at = (x, y, r, sc = 1) => `translate(${x - L / 2}px, ${y - H / 2}px) rotate(${r}deg) scale(${sc})`;
+      cas.style.left = "0px"; cas.style.top = "0px";
+      // rotated 90deg, the cassette's bottom edge faces left, so clipping the bottom hides the part still inside the sleeve
+      await cas.animate([
+        { transform: at(side - dir * H / 2, cy, r0), clipPath: "inset(0 0 100% 0)" },
+        { transform: at(side + dir * (H / 2 + 6), cy, r0), clipPath: "inset(0 0 0 0)" },
+      ], { duration: 650, easing: "cubic-bezier(.4,0,.3,1)", fill: "forwards" }).finished;
+      let x0 = side + dir * (H / 2 + 6), y0 = cy;
+      // bring the TV into view if needed; the cassette waits in the air
+      if (!inView(slot)) {
+        $("console").scrollIntoView({ behavior: "smooth", block: "start" });
+        await wait(600);
+      }
+      const b = slot.getBoundingClientRect();
+      const sc = Math.min(1, (b.width * 0.96) / L);
+      // line up just below the slot, then push up into it top (flap) first; the part inside is hidden
+      const h = H * sc, ys = b.top + b.height / 2, bx = b.left + b.width / 2, by = ys + 4 + h / 2;
+      slot.classList.add("open");
+      await cas.animate([
+        { transform: at(x0, y0, r0), clipPath: "inset(0 0 0 0)" },
+        { transform: at((x0 + bx) / 2, (y0 + by) / 2 + 30, r0 / 3, (1 + sc) / 2), clipPath: "inset(0 0 0 0)", offset: 0.45 },
+        { transform: at(bx, by, 0, sc), clipPath: "inset(0 0 0 0)", offset: 0.72 },
+        { transform: at(bx, by - h * 0.15 - 4, 0, sc), clipPath: "inset(15% 0 0 0)", offset: 0.8 },
+        { transform: at(bx, ys - h / 2, 0, sc), clipPath: "inset(100% 0 0 0)" },
+      ], { duration: 1100, easing: "cubic-bezier(.35,.6,.3,1)", fill: "forwards" }).finished;
+      cas.remove();
+      slot.classList.remove("open");
+    }
+
+    async function eject(quiet) {
+      video.pause(); video.removeAttribute("src"); video.load();
+      screen.classList.remove("has-video"); blur.removeAttribute("src");
+      soon.hidden = true; end.hidden = true;
+      current = null; mark(); setButtons(false);
+      $("vcr-time").textContent = "-:--";
+      if (!quiet) { display.textContent = "NO TAPE"; idle.hidden = false; showOsd("EJECT ⏏"); }
+    }
+
+    async function insert(btn) {
+      if (busy) return; busy = true;
+      const i = +btn.dataset.i, t = TAPES[i];
+      // start loading straight away, inside the click, so sound is allowed later
+      if (t.video) {
+        video.src = t.video; video.muted = false;
+        const p = video.play(); if (p) p.then(() => video.pause()).catch(() => {});
+      }
+      if (current !== null) { showOsd("EJECT ⏏", 700); await wait(calm ? 0 : 350); }
+      if (!t.video) { video.pause(); video.removeAttribute("src"); video.load(); }
+      $("vcr-time").textContent = t.video ? "0:00" : "-:--";
+      screen.classList.remove("has-video"); soon.hidden = true; end.hidden = true;
+      await fly(btn.querySelector(".vhs-face"));
+      current = i; mark(); idle.hidden = true;
+      display.textContent = t.title.toUpperCase();
+      await fuzz(650);
+      if (t.video) {
+        if (video.getAttribute("src") !== t.video) video.src = t.video;
+        blur.src = t.cover || ""; screen.classList.add("has-video");
+        setButtons(true); video.currentTime = 0;
+        try { await video.play(); showOsd("PLAY ▶"); }
+        catch { video.muted = true; try { await video.play(); showOsd("PLAY ▶  🔇 TAP SOUND"); } catch { showOsd("PRESS PLAY ▶", 0); } }
+        bSound.textContent = video.muted ? "🔇" : "🔊";
+      } else {
+        $("tv-soon-title").textContent = t.title;
+        soon.hidden = false; setButtons(false); bEject.disabled = false;
+      }
+      busy = false;
+    }
+
+    tapeBtns.forEach((b) => b.addEventListener("click", () => insert(b)));
+    bEject.addEventListener("click", () => eject());
+    bPlay.addEventListener("click", () => {
+      if (!video.src) return;
+      end.hidden = true;
+      if (video.paused) { video.play(); showOsd("PLAY ▶"); } else { video.pause(); showOsd("PAUSE ❚❚", 0); }
+    });
+    screen.addEventListener("click", () => { if (screen.classList.contains("has-video")) bPlay.click(); });
+    bSound.addEventListener("click", () => { video.muted = !video.muted; bSound.textContent = video.muted ? "🔇" : "🔊"; showOsd(video.muted ? "MUTE 🔇" : "SOUND 🔊"); });
+    bFull.addEventListener("click", () => {
+      if (video.requestFullscreen) video.requestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    });
+    video.addEventListener("ended", () => { end.hidden = false; showOsd("STOP ■", 0); });
+    video.addEventListener("timeupdate", () => {
+      if (current === null || !video.getAttribute("src")) return;
+      const s = Math.floor(video.currentTime);
+      $("vcr-time").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    });
+    mark();
   }
 
   /* ---------- workshops ---------- */
