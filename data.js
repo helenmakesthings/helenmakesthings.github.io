@@ -8,6 +8,14 @@ const SITE = {
   tagline: "Collage, paint, clay, thread & one-offs.\nMade by hand, broadcast from the studio.",
   email: "hello@helenmakesthings.com", // <- your contact email (used by Inquire + Commissions)
   instagram: "https://www.instagram.com/helenmakesthings/", // <- full link, e.g. "https://instagram.com/yourname" (blank hides it)
+  // Email signup box above the footer on every page. Blank action = no box.
+  // Paste the form address from your mailing-list service, and the name it uses for the email field.
+  signup: {
+    action: "",
+    field: "email",
+    title: "Stay tuned",
+    text: "New pieces, workshops and the next hobby, by email. Unsubscribe anytime.",
+  },
   showWorkshops: true,                  // <- false hides Workshops from the menu
   commissionsOpen: true,
   ticker: [
@@ -166,7 +174,7 @@ const ABOUT = {
   ],
   // Hobbies tried so far. Shown as a scoreboard on the About page; add each new one here.
   hobbies: ["Paper collage", "Painting & Watercolor", "Ink drawing", "Embroidery", "Cross-stitch", "Macramé",
-            "Pottery & Sculpture", "Mosaics", "Candle making", "Water marbling", "Rug tufting", "Cyanotype", "Sketches", "Photography", "Cooking,", "Metal Embossing", "Jewelry-making","Polymer Clay", "Cooking", "Ikebana & Flower Arranging", "Wood Carving & Woodworking", "Glassblowing", "Stained Glass", "Cake Decorating", "Candle Making", "Kintsugi", "Felting", "Arduino", "Wreath Making", "Knitting & Crocheting", "Sewing & Costume Fabrication", "Linocut"],
+            "Pottery & Sculpture", "Mosaics", "Candle making", "Water marbling", "Rug tufting", "Cyanotype", "Sketches", "Photography", "Cooking", "Metal Embossing", "Jewelry-making", "Polymer Clay", "Ikebana & Flower Arranging", "Wood Carving & Woodworking", "Glassblowing", "Stained Glass", "Cake Decorating", "Kintsugi", "Felting", "Arduino", "Wreath Making", "Knitting & Crocheting", "Sewing & Costume Fabrication", "Linocut"],
   pickupArea: "",     // <- e.g. "Portland, OR". Blank just says "local pickup".
   shipping: "I ship within the US. Every piece is wrapped by hand and usually goes out within 5 business days.",
   pickup: "Local? Choose pickup and we'll arrange a time by email. No shipping cost.",

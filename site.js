@@ -43,7 +43,16 @@
     </div></header>
     <div class="ticker" aria-hidden="true"><div class="ticker-track">${tick}${tick}${tick}${tick}</div></div>`;
 
-  document.getElementById("site-footer").innerHTML = `
+  const su = SITE.signup || {};
+  const signup = su.action ? `
+    <section class="signup" aria-labelledby="signup-title"><div class="wrap">
+      <div><h2 id="signup-title">${esc(su.title)}</h2><p>${esc(su.text)}</p></div>
+      <form action="${esc(su.action)}" method="post" target="_blank" rel="noopener">
+        <input type="email" name="${esc(su.field || "email")}" required autocomplete="email" placeholder="you@example.com" aria-label="Your email">
+        <button class="btn" type="submit">Sign me up</button>
+      </form>
+    </div></section>` : "";
+  document.getElementById("site-footer").innerHTML = `${signup}
     <footer><div class="wrap">
       <span>© ${new Date().getFullYear()} ${esc(SITE.name)} · End of broadcast</span>
       <span><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>${SITE.instagram ? ` <a class="ig" href="${esc(SITE.instagram)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>` : ""}</span>
