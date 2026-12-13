@@ -215,7 +215,7 @@ const WORKS = [
     id: "cactus-planter", title: "Cactus Planter", medium: "ceramics", year: "",
     details: "Handmade ceramic · no drainage hole", status: "original",
     size: "4 in tall · 2½ in across",
-    images: ["images/cactus-planter-1-cut.webp", "images/cactus-planter-2-p.jpg", "images/cactus-planter-3-p.jpg"],
+    images: ["images/cactus-planter-1-p.jpg", "images/cactus-planter-2-p.jpg", "images/cactus-planter-3-p.jpg"],
     blurb: "A mint pot with a quilted texture and a little green cactus hugging the side. It has no drainage hole, so it's best for a faux plant, pens or brushes.",
     buy: [{ label: "Buy original", price: 30, link: "https://buy.stripe.com/cNi8wH8gkfKPab08Qr3sI0j" }],
   },
