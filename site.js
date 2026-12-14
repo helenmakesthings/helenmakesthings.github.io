@@ -190,6 +190,7 @@
 
     const start = (location.hash.match(/^#tv-(\d+)/) || [])[1];
     if (start) { const i = channels.findIndex((ch) => ch.num === start.padStart(2, "0")); if (i >= 0) c = i; }
+    if (/^#tv-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
 
     const ctx = canvas.getContext("2d");
     canvas.width = 160; canvas.height = 120;
@@ -226,7 +227,6 @@
         live.textContent = `Channel ${+ch.num}, ${ch.label}: ${w.title}`;
       }, kind === "none" || reduce ? 0 : kind === "channel" ? 160 : 60);
       updateGuide();
-      history.replaceState(null, "", `#tv-${ch.num}`);
       const nxt = ch.shows[(pos[c] + 1) % ch.shows.length];
       if (cover(nxt)) new Image().src = cover(nxt);
       schedule();

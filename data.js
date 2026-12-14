@@ -295,13 +295,16 @@ const ABOUT = {
    sticker: optional round sticker on the box, e.g. "Staff Pick" or "New!"
    ------------------------------------------------------------ */
 const TAPES = [
+  { shelf: "Paper & Paint", title: "Cyanotype Sun Prints", craft: "Plants, sunlight & water", length: "0:53", video: "videos/cyanotype.mp4", cover: "images/cyanotype-p.jpg", color: "blue", sticker: "New!" },
   { shelf: "Paper & Paint", title: "Torn-Paper Collage", craft: "Collage on wood blocks", length: "", video: "", cover: "images/manatee-cut.webp", color: "teal" },
   { shelf: "Paper & Paint", title: "Little Acrylics", craft: "Painting on canvas panels", length: "", video: "", cover: "images/meadow-cut.webp", color: "purple" },
   { shelf: "Paper & Paint", title: "Ink & Watercolor Pups", craft: "Sketchbook illustration", length: "", video: "", cover: "images/blue-pups-cut.webp", color: "blue" },
   { shelf: "Fiber & Thread", title: "Long-and-Short Stitch", craft: "Hand embroidery", length: "", video: "", cover: "images/wildflower-crescent-cut.webp", color: "pink" },
   { shelf: "Fiber & Thread", title: "Rainbow Wall Hanging", craft: "Yarn wrapping & fringe", length: "", video: "", cover: "images/rainbow-hanging-cut.webp", color: "orange" },
+  { shelf: "Clay", title: "Clay Coral Reef", craft: "Handbuilt sculpture", length: "1:24", video: "videos/coral-reef.mp4", cover: "images/coral-reef-cut.webp", color: "purple", sticker: "New!" },
   { shelf: "Clay", title: "On the Wheel", craft: "Throwing a mug", length: "", video: "", cover: "images/storm-mug-1-cut.webp", color: "yellow" },
   { shelf: "Clay", title: "Handbuilt Dishes", craft: "Slab-built trinket dishes", length: "", video: "", cover: "images/diamond-dishes-cut.webp", color: "teal" },
+  { shelf: "Metal", title: "Metal Star Ornaments", craft: "Embossed foil", length: "1:20", video: "videos/metal-stars.mp4", cover: "images/metal-star-p.jpg", color: "yellow", sticker: "New!" },
 ];
 
 /* ------------------------------------------------------------
