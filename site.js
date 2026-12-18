@@ -119,11 +119,19 @@
       ? (SITE.instagram ? `<p class="note piece-ig">See what I'm making next on Instagram <a href="${esc(SITE.instagram)}" target="_blank" rel="noopener">@helenmakesthings</a>.</p>` : "")
       : `<p class="note piece-link"><a href="${pieceURL(w)}">Link to this piece</a></p>`;
     const H = onPage ? "h1" : "h2";
-    return `<div class="detail"><div class="viewer">${artHTML(w)}${thumbs}</div>
+    return `<div class="detail" data-piece="${esc(w.id)}"><div class="viewer">${artHTML(w)}${thumbs}</div>
         <div class="detail-body"><${H}>${esc(w.title)}</${H}>
           <div class="meta">${esc(w.details)}${w.size ? `<br><span class="size">Size: ${esc(w.size)}</span>` : ""}${w.year ? `<br>${esc(w.year)}` : ""}</div>
           <p>${esc(w.blurb)}</p>${actions}${more}</div></div>`;
   }
+  // GoatCounter events: piece pop-ups opened, and Buy / Ask buttons clicked
+  function countEvent(path, title) { window.goatcounter?.count?.({ path, title, event: true }); }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('.detail .btn[href^="https://buy.stripe.com"], .detail .btn[href^="mailto:"]'); if (!a) return;
+    const w = WORKS.find((x) => x.id === a.closest(".detail").dataset.piece); if (!w) return;
+    const buy = a.href.startsWith("https:");
+    countEvent(`${buy ? "buy" : "ask"}-${w.id}`, `${buy ? "Clicked Buy" : "Clicked to email"}: ${w.title}`);
+  });
   const dlg = document.createElement("dialog");
   document.body.appendChild(dlg);
   dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest(".close")) dlg.close(); });
@@ -131,6 +139,7 @@
     const w = WORKS.find((x) => x.id === id); if (!w) return;
     dlg.innerHTML = `<button class="close" aria-label="Close">✕</button>${detailHTML(w)}`;
     dlg.showModal();
+    countEvent(`open-${w.id}`, `Opened: ${w.title}`);
   }
   document.addEventListener("click", (e) => {
     const t = e.target.closest(".thumbs button"); if (!t) return;
