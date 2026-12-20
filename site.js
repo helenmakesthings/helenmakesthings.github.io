@@ -163,7 +163,9 @@
       const desc = `${w.blurb} ${w.details}${w.size ? `, ${w.size}` : ""}. Handmade in Austin, TX.`;
       const setMeta = (sel, attr, val) => { const m = document.querySelector(sel); if (m) m.setAttribute(attr, val); };
       setMeta('meta[name="description"]', "content", desc);
-      setMeta('link[rel="canonical"]', "href", SITE_URL + pieceURL(w));
+      // Added here, not in piece.html: a fixed link there told Google every piece was a copy of the Shop page
+      const canon = document.createElement("link"); canon.rel = "canonical"; canon.href = SITE_URL + pieceURL(w);
+      document.head.appendChild(canon);
       document.getElementById("piece-crumb").innerHTML = `<a href="shop.html">Shop</a> / <a href="shop.html#ch-${esc(w.medium)}">${esc(cat)}</a>`;
       box.innerHTML = detailHTML(w, true);
       const ld = {
