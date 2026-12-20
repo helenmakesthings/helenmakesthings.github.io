@@ -221,11 +221,11 @@ const WORKS = [
   },
   {
     id: "tree-bell", title: "Little Tree Bell", medium: "ceramics", year: "",
-    details: "Handmade ceramic bell with a wooden clapper", status: "original",
+    details: "Handmade ceramic bell with a wooden clapper", status: "archive",
     size: "about 4 in tall, plus the hanging loop",
     images: ["images/tree-bell-1-cut.webp", "images/tree-bell-2-cut.webp", "images/tree-bell-3-cut.webp"],
     blurb: "A tiny evergreen that really rings. Hang it on a tree, a doorknob or a window for a soft little chime.",
-    buy: [{ label: "Buy original", price: 20, link: "https://buy.stripe.com/3cIbIT1RWbuz1Eu8Qr3sI0k" }],
+    buy: [],   // given away Dec 2026
   },
   {
     id: "blue-dino", title: "Little Blue Dino", medium: "oneoff", year: "",
