@@ -11,8 +11,8 @@ const SITE = {
   // Email signup box above the footer on every page. Blank action = no box.
   // Paste the form address from your mailing-list service, and the name it uses for the email field.
   signup: {
-    action: "",
-    field: "email",
+    action: "https://app.kit.com/forms/10370131/subscriptions",   // Kit form "Website signup (Stay tuned)"
+    field: "email_address",
     title: "Stay tuned",
     text: "New pieces, workshops and the next hobby, by email. Unsubscribe anytime.",
   },
