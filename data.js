@@ -267,6 +267,9 @@ const ABOUT = {
   shipping: "I ship within the US. Every piece is wrapped by hand and usually goes out within 5 business days.",
   pickup: "Local? Choose pickup and we'll arrange a time by email. No shipping cost.",
   returns: "Because every piece is one of a kind, all sales are final.",
+  // For Google: keep these matching the shipping price in Stripe and the text above.
+  shippingCost: 10,   // <- US flat shipping in dollars
+  shipDays: 5,        // <- most business days before a piece goes out
   damage: "If something arrives damaged, email me photos within 7 days and I'll make it right with a repair, replacement or refund.",
   faq: [
     ["Is everything really one of a kind?", "Yes. Unless it's marked as a print, there's only one. Pairs and sets are sold together."],

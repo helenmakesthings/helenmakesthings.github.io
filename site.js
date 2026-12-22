@@ -174,7 +174,17 @@
         url: SITE_URL + pieceURL(w), brand: { "@type": "Brand", name: SITE.name },
       };
       const priced = (w.buy || []).filter(hasPrice);
-      if (forSale(w) && priced.length) ld.offers = { "@type": "Offer", price: priced[0].price, priceCurrency: "USD", availability: "https://schema.org/InStock", url: SITE_URL + pieceURL(w) };
+      if (forSale(w) && priced.length) ld.offers = {
+        "@type": "Offer", price: priced[0].price, priceCurrency: "USD", availability: "https://schema.org/InStock", url: SITE_URL + pieceURL(w),
+        // Shipping and returns, from ABOUT in data.js (Google asks for these on shop listings)
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          shippingRate: { "@type": "MonetaryAmount", value: ABOUT.shippingCost ?? 10, currency: "USD" },
+          shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
+          deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: ABOUT.shipDays ?? 5, unitCode: "DAY" } },
+        },
+        hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "US", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" },
+      };
       if (forSale(w) && !priced.length) ld["@type"] = "VisualArtwork";
       const sc = document.createElement("script"); sc.type = "application/ld+json"; sc.textContent = JSON.stringify(ld);
       document.head.appendChild(sc);
