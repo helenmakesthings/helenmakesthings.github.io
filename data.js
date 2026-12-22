@@ -246,6 +246,20 @@ const WORKS = [
 ];
 
 /* ------------------------------------------------------------
+   SHIPPING  (keep these in step with your Stripe Payment Links)
+   price:        US shipping cost in dollars, by medium. "default" covers
+                 every medium not listed.
+   handlingDays: [min, max] days before a piece goes out.
+   transitDays:  [min, max] days in the mail (USPS Ground Advantage).
+   Used for the shipping line under each Buy button and for Google.
+   ------------------------------------------------------------ */
+const SHIPPING = {
+  price: { default: 10, ceramics: 15 },
+  handlingDays: [0, 5],
+  transitDays: [2, 5],
+};
+
+/* ------------------------------------------------------------
    ABOUT PAGE
    Anything in [square brackets] is a spot for you to fill in.
    Type \n inside the quotes to start a new line.
@@ -264,7 +278,7 @@ const ABOUT = {
   hobbies: ["Paper collage", "Painting & Watercolor", "Ink drawing", "Embroidery", "Cross-stitch", "Macramé",
             "Pottery & Sculpture", "Mosaics", "Candle making", "Water marbling", "Rug tufting", "Cyanotype", "Sketches", "Photography", "Cooking", "Metal Embossing", "Jewelry-making", "Polymer Clay", "Ikebana & Flower Arranging", "Wood Carving & Woodworking", "Glassblowing", "Stained Glass", "Cake Decorating", "Kintsugi", "Felting", "Arduino", "Wreath Making", "Knitting & Crocheting", "Sewing & Costume Fabrication", "Linocut"],
   pickupArea: "",     // <- e.g. "Portland, OR". Blank just says "local pickup".
-  shipping: "I ship within the US. Every piece is wrapped by hand and usually goes out within 5 business days.",
+  shipping: "I ship within the US: $10 for art, $15 for ceramics. Every piece is wrapped by hand and usually goes out within 5 business days.",
   pickup: "Local? Choose pickup and we'll arrange a time by email. No shipping cost.",
   returns: "Because every piece is one of a kind, all sales are final.",
   damage: "If something arrives damaged, email me photos within 7 days and I'll make it right with a repair, replacement or refund.",

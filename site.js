@@ -13,6 +13,12 @@
   const yr = (w) => (w.year ? ` · ${esc(w.year)}` : "");
   const TAGS = { original: "Original", print: "Print", sold: "Sold", archive: "Not Available" };
   const forSale = (w) => w.status === "original" || w.status === "print";
+  // US shipping cost for a piece, from SHIPPING in data.js (null if not set)
+  const shipFor = (w) => {
+    if (typeof SHIPPING === "undefined" || !SHIPPING.price) return null;
+    const p = SHIPPING.price[w.medium] ?? SHIPPING.price.default;
+    return typeof p === "number" ? p : null;
+  };
   // categories that have any work, in channel order (used by the Shop menu and Shop page)
   const shopCats = MEDIUMS.filter(([k]) => k !== "all" && WORKS.some((w) => w.medium === k));
 
@@ -106,6 +112,8 @@
           ? `<a class="btn" href="${esc(b.link)}" target="_blank" rel="noopener">${inner}</a>`
           : `<a class="btn" href="${inquiry(`${w.title} — ${b.label}`)}">${inner}</a>`;
       }).join("") + `</div><p class="note">${w.buy.every((b) => b.link && hasPrice(b)) ? "Secure checkout by Stripe." : "This opens an email to me. I usually reply within a day or two."}</p>`;
+      const ship = shipFor(w);
+      if (ship !== null && w.buy.some(hasPrice)) actions += `<p class="note ship-note">Ships in the US for ${money(ship)} · free local pickup · all sales final</p>`;
     } else if (w.status === "archive") {
       actions = `<p class="note na-note">Not available</p>`;
     } else if (w.status === "sold") {
@@ -175,6 +183,23 @@
       };
       const priced = (w.buy || []).filter(hasPrice);
       if (forSale(w) && priced.length) ld.offers = { "@type": "Offer", price: priced[0].price, priceCurrency: "USD", availability: "https://schema.org/InStock", url: SITE_URL + pieceURL(w) };
+      if (ld.offers) {
+        // Return policy and shipping, for Google's merchant listings (see SHIPPING and ABOUT in data.js)
+        ld.offers.hasMerchantReturnPolicy = {
+          "@type": "MerchantReturnPolicy", applicableCountry: "US",
+          returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+        };
+        const ship = shipFor(w);
+        if (ship !== null) {
+          const days = (r) => ({ "@type": "QuantitativeValue", minValue: r[0], maxValue: r[1], unitCode: "DAY" });
+          ld.offers.shippingDetails = {
+            "@type": "OfferShippingDetails",
+            shippingRate: { "@type": "MonetaryAmount", value: ship, currency: "USD" },
+            shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
+            deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: days(SHIPPING.handlingDays || [0, 5]), transitTime: days(SHIPPING.transitDays || [2, 5]) },
+          };
+        }
+      }
       if (forSale(w) && !priced.length) ld["@type"] = "VisualArtwork";
       const sc = document.createElement("script"); sc.type = "application/ld+json"; sc.textContent = JSON.stringify(ld);
       document.head.appendChild(sc);
