@@ -179,7 +179,7 @@
         // Shipping and returns, from ABOUT in data.js (Google asks for these on shop listings)
         shippingDetails: {
           "@type": "OfferShippingDetails",
-          shippingRate: { "@type": "MonetaryAmount", value: ABOUT.shippingCost ?? 10, currency: "USD" },
+          shippingRate: { "@type": "MonetaryAmount", value: ABOUT.shippingCost?.[w.medium] ?? ABOUT.shippingCost?.other ?? 10, currency: "USD" },
           shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
           deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: ABOUT.shipDays ?? 5, unitCode: "DAY" } },
         },
