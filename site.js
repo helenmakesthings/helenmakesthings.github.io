@@ -92,9 +92,9 @@
       <div class="meta">${esc(w.details)}${w.size ? `<br><span class="size">${esc(w.size)}</span>` : ""}${yr(w)}</div>${priceLine(w)}</div></button>`;
   }
 
-  /* ---------- piece details (popup on Shop/TV, full page on piece.html?id=...) ---------- */
+  /* ---------- piece details (popup on Shop/TV, full page on piece-<id>.html, built by tools/build-pieces.js) ---------- */
   const SITE_URL = "https://helenmakesthings.com/";
-  const pieceURL = (w) => `piece.html?id=${encodeURIComponent(w.id)}`;
+  const pieceURL = (w) => `piece-${encodeURIComponent(w.id)}.html`;
   function inquiry(subject) { return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`; }
   function detailHTML(w, onPage = false) {
     let actions = "";
@@ -152,8 +152,10 @@
 
   /* ---------- piece page: one page per piece, so search engines can list each one ---------- */
   if (page === "piece") {
-    const id = new URLSearchParams(location.search).get("id");
+    // piece-<id>.html pages carry their id in <body data-id>; old piece.html?id=... links forward to them
+    const id = document.body.dataset.id || new URLSearchParams(location.search).get("id");
     const w = WORKS.find((x) => x.id === id);
+    if (w && !document.body.dataset.id) { location.replace(pieceURL(w)); return; }
     const box = document.getElementById("piece");
     if (!w) {
       box.innerHTML = `<h1>Off the air</h1><p>That piece isn't here anymore. <a href="shop.html">See everything in the Shop</a>.</p>`;
@@ -163,9 +165,11 @@
       const desc = `${w.blurb} ${w.details}${w.size ? `, ${w.size}` : ""}. Handmade in Austin, TX.`;
       const setMeta = (sel, attr, val) => { const m = document.querySelector(sel); if (m) m.setAttribute(attr, val); };
       setMeta('meta[name="description"]', "content", desc);
-      // Added here, not in piece.html: a fixed link there told Google every piece was a copy of the Shop page
-      const canon = document.createElement("link"); canon.rel = "canonical"; canon.href = SITE_URL + pieceURL(w);
-      document.head.appendChild(canon);
+      // Each piece-<id>.html already has its own canonical link; add one only if it's missing
+      if (!document.querySelector('link[rel="canonical"]')) {
+        const canon = document.createElement("link"); canon.rel = "canonical"; canon.href = SITE_URL + pieceURL(w);
+        document.head.appendChild(canon);
+      }
       document.getElementById("piece-crumb").innerHTML = `<a href="shop.html">Shop</a> / <a href="shop.html#ch-${esc(w.medium)}">${esc(cat)}</a>`;
       box.innerHTML = detailHTML(w, true);
       const ld = {
